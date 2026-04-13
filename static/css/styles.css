@@ -268,35 +268,40 @@ blockquote footer::before {
 }
 
 /*
-TABLE STYLING
+TABLE STYLING (sacred.computer inspired)
 */
 table {
-  width: 100%;
+  padding: 0;
   border-collapse: collapse;
-  margin: 2em 0;
+  border: 0;
+  background: transparent;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.5em auto;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.9em;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+th,
+td {
+  padding: 0.25em 2ch 0.25em 1ch;
+  vertical-align: top;
+  text-align: left;
+  border: 0;
+  font-weight: 400;
+  color: var(--default-text-color);
 }
 
 th {
-  background: var(--table-header-bg);
-  color: var(--primary-color);
-  font-weight: 600;
+  padding: 0.25em 3ch 0.25em 1.5ch;
+}
+
+thead th,
+thead td {
+  background: var(--table-header-accent);
+  color: #ffffff !important;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 1em 1.25em;
-  text-align: left;
-  border-bottom: 2px solid var(--table-accent);
-}
-
-td {
-  padding: 0.875em 1.25em;
-  color: var(--default-text-color);
-  border-bottom: 1px solid var(--table-border);
-}
-
-tr:last-child td {
-  border-bottom: none;
 }
 
 tbody tr {
@@ -320,10 +325,20 @@ tbody tr:hover td:first-child::before {
 }
 
 @media screen and (max-width: 768px) {
-  th, td {
-    padding: 0.75em 0.875em;
-    font-size: 0.85em;
+  th,
+  td {
+    font-size: 0.9rem;
   }
+}
+
+/* Status value coloring — add class="status-ok" or "status-off" to a <td> */
+.status-ok {
+  color: #00ff00;
+  font-weight: 700;
+}
+
+.status-off {
+  color: #a8a8a8;
 }
 
 .blog-list {
