@@ -1,5 +1,11 @@
 {{ define "main" }}
 <link rel="stylesheet" href="/css/blog.css">
+{{ if .Content }}
+<div class="content">
+  <div><h3>{{ .Title }}</h3></div>
+  <div>{{ .Content }}</div>
+</div>
+{{ end }}
 <ul class="blog-list">
     {{ range .Pages }}
     <li class="content blog-card">

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#121217"/>
+  <g fill="none" stroke="#8598ff" stroke-width="2.5">
+    <rect x="70" y="70" width="260" height="40"/>
+    <rect x="70" y="130" width="260" height="40"/>
+    <rect x="70" y="190" width="260" height="40"/>
+  </g>
+  <circle cx="95" cy="90" r="5" fill="#f70067"/>
+  <circle cx="95" cy="150" r="5" fill="#f70067"/>
+  <circle cx="95" cy="210" r="5" fill="#f70067"/>
+  <text x="200" y="252" font-family="monospace" font-size="16" fill="#f8f9fa" text-anchor="middle" letter-spacing="2">ML SYSTEMS · VOL. I</text>
+</svg>
