@@ -15,5 +15,9 @@
             </button>
         </article>
     </div>
+    {{ if and .IsPage (or (eq .Section "blog") (eq .Section "projects")) }}
+    <div class="reading-progress" aria-hidden="true">
+        <span class="reading-progress-start">◤</span><span class="reading-progress-pattern"></span><span class="reading-progress-gap"></span><span class="reading-progress-end">◢</span>
+    </div>
+    {{ end }}
 </nav>
-

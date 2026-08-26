@@ -13,6 +13,52 @@
   box-sizing: border-box;
 }
 
+#navbar > .reading-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  color: var(--secondary-color);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+#navbar .reading-progress-start,
+#navbar .reading-progress-end,
+#navbar .reading-progress-pattern,
+#navbar .reading-progress-gap {
+  position: absolute;
+  top: 0;
+  height: 1em;
+  white-space: nowrap;
+}
+
+#navbar .reading-progress-start {
+  left: 0;
+}
+
+#navbar .reading-progress-end {
+  right: 0;
+}
+
+#navbar .reading-progress-pattern {
+  display: block;
+  right: 1ch;
+  left: 1ch;
+  overflow: hidden;
+}
+
+#navbar .reading-progress-gap {
+  z-index: 1;
+  background-color: var(--background-color);
+}
+
 .articles {
   display: flex;
   justify-content: center;
