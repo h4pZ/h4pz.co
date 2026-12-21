@@ -18,8 +18,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function populatePattern() {
-        const characterWidth = start.getBoundingClientRect().width || 8;
+        const startWidth = start.getBoundingClientRect().width;
+        const endWidth = end.getBoundingClientRect().width;
+        const characterWidth = startWidth || 8;
         const repetitions = Math.ceil(window.innerWidth / (characterWidth * 2)) + 1;
+
+        pattern.style.left = startWidth + 'px';
+        pattern.style.right = endWidth + 'px';
         pattern.textContent = '◢◤'.repeat(repetitions);
     }
 
@@ -28,22 +33,38 @@ document.addEventListener('DOMContentLoaded', function() {
         const progress = scrollableHeight > 0
             ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
             : 1;
+
+        if (progress <= 0) {
+            progressBar.style.opacity = '0';
+            gap.style.left = '0px';
+            gap.style.width = '100%';
+            return;
+        }
+
+        const startWidth = start.getBoundingClientRect().width;
+        const endWidth = end.getBoundingClientRect().width;
         const availableWidth = Math.max(
-            progressBar.clientWidth - start.offsetWidth - end.offsetWidth,
+            progressBar.getBoundingClientRect().width - startWidth - endWidth,
             0
         );
 
         const gapWidth = availableWidth * (1 - progress);
-        const gapOffset = start.offsetWidth + (availableWidth - gapWidth) / 2;
+        const gapOffset = startWidth + (availableWidth - gapWidth) / 2;
 
-        start.style.opacity = progress > 0 ? '1' : '0';
-        end.style.opacity = progress > 0 ? '1' : '0';
+        progressBar.style.opacity = '1';
         gap.style.left = gapOffset + 'px';
         gap.style.width = gapWidth + 'px';
     }
 
     populatePattern();
     updateProgress();
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+            populatePattern();
+            updateProgress();
+        });
+    }
 
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', function() {

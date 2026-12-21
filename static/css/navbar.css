@@ -21,6 +21,7 @@
   display: block;
   height: 14px;
   overflow: hidden;
+  opacity: 0;
   color: var(--secondary-color);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 14px;
