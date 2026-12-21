@@ -482,6 +482,45 @@ MEDIA QUERY: FOR THE TABLET
 }
 
 /*
+CODE BLOCKS & INLINE CODE (Catppuccin Latte / Mocha)
+*/
+code,
+pre:not(.mermaid) {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+}
+
+pre:not(.mermaid) {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 1.5em 0;
+}
+
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+:not(pre) > code {
+  background-color: var(--inline-code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+}
+
+/*
 MERMAID DIAGRAMS
 */
 pre.mermaid {

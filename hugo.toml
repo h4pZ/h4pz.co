@@ -8,6 +8,9 @@ disableKinds = ["taxonomy", "term"]
 [params]
 description = "Research engineer interested in creative AI applications. Personal site for technical blog posts and AI project showcases. ai, the wired and shell ghosts."
 
+[markup.highlight]
+    noClasses = false
+
 [markup.goldmark.renderer]
     unsafe = true
 

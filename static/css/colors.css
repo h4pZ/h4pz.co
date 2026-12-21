@@ -8,13 +8,17 @@
   --secondary-color: #d6004f;
   --tertiary-color: #6b5f62;
   --socials-color: #666666;
-  --link-color: #717190;
+  --link-color: #5d40f0;
   --link-hover-color: #ff8585;
   --blockquote-bg: rgba(93, 64, 240, 0.08);
   --blockquote-border: #5d40f0;
   --blockquote-text: #4a4a4a;
   --table-header-accent: #5d40f0;
   --table-row-hover: rgba(93, 64, 240, 0.06);
+  --code-bg: #f1f3f5;
+  --code-text: #4c4f69;
+  --code-border: #ccd0da;
+  --inline-code-bg: #e9ecef;
 }
 
 [data-theme="dark"] {
@@ -24,11 +28,15 @@
   --secondary-color: #f70067;
   --tertiary-color: #9e8b8e;
   --socials-color: #a6a6a6;
-  --link-color: #5d40f0;
+  --link-color: #a594ff;
   --link-hover-color: #ff8585;
   --blockquote-bg: rgba(113, 113, 144, 0.08);
   --blockquote-border: #717190;
   --blockquote-text: #c8c8c8;
   --table-header-accent: #5d40f0;
   --table-row-hover: rgba(113, 113, 144, 0.06);
+  --code-bg: #191921;
+  --code-text: #cdd6f4;
+  --code-border: #313244;
+  --inline-code-bg: #1f1f29;
 }
