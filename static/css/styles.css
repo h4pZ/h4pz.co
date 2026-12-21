@@ -304,6 +304,10 @@ thead td {
   text-transform: uppercase;
 }
 
+thead a {
+  color: inherit;
+}
+
 tbody tr {
   transition: background 0.15s ease;
 }
@@ -352,6 +356,7 @@ CONTENT FROM THE MARKDOWN FILES
   max-width: 800px;
   margin: 0 auto;
   padding: 10px 20px;
+  color: var(--default-text-color);
 }
 
 img {
@@ -364,6 +369,19 @@ img {
   /* Ensure the image scales within its container */
   height: auto;
   /* Maintain the aspect ratio */
+}
+
+/*
+THEME-SPECIFIC IMAGES
+Add class="only-light" or class="only-dark" to an <img> to show it in that
+theme only. A figure with a light and a dark version uses one <img> of each.
+*/
+body[data-theme="dark"] .only-light {
+  display: none;
+}
+
+body:not([data-theme="dark"]) .only-dark {
+  display: none;
 }
 
 .figure-caption {
