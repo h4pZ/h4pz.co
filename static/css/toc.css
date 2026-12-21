@@ -1,0 +1,256 @@
+/*
+* TABLE OF CONTENTS
+*/
+
+details.toc {
+  margin: 28px 0 36px;
+  padding: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color)),
+    linear-gradient(var(--primary-color), var(--primary-color));
+  background-repeat: no-repeat;
+  background-size:
+    8px 1.5px, 1.5px 8px,
+    8px 1.5px, 1.5px 8px,
+    8px 1.5px, 1.5px 8px,
+    8px 1.5px, 1.5px 8px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 28%, transparent);
+  border-radius: 0;
+}
+
+.toc-title {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary-color);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.toc-title::-webkit-details-marker {
+  display: none;
+}
+
+.toc-title::before {
+  content: '//';
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.toc-title::after {
+  content: '[ + ]';
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--socials-color);
+  transition: color 0.15s ease;
+}
+
+details.toc[open] .toc-title {
+  border-bottom: 1px dashed color-mix(in srgb, var(--primary-color) 30%, transparent);
+}
+
+details.toc[open] .toc-title::after {
+  content: '[ - ]';
+  color: var(--secondary-color);
+}
+
+.toc-title:hover {
+  color: var(--secondary-color);
+}
+
+.toc-title:hover::after {
+  color: var(--secondary-color);
+}
+
+.toc-title:focus-visible {
+  outline: 1px solid var(--link-color);
+  outline-offset: -1px;
+}
+
+.toc #TableOfContents {
+  padding: 12px 14px 14px;
+  counter-reset: toc-l1;
+}
+
+.toc #TableOfContents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Only indent nested lists that follow a parent heading link, avoiding phantom
+   indentation/borders when Hugo wraps H2-starting pages in an empty outer <li>. */
+.toc #TableOfContents a + ul {
+  counter-reset: toc-l2;
+  margin: 2px 0 6px 14px;
+  padding-left: 14px;
+  border-left: 1px dashed color-mix(in srgb, var(--primary-color) 32%, transparent);
+}
+
+.toc #TableOfContents li {
+  margin: 2px 0;
+}
+
+.toc #TableOfContents > ul > li,
+.toc #TableOfContents > ul > li > ul:where(:first-child) > li {
+  margin: 3px 0;
+}
+
+.toc #TableOfContents a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  padding: 4px 10px 4px 18px;
+  border-radius: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.toc #TableOfContents a::after {
+  content: '>';
+  position: absolute;
+  left: 4px;
+  color: var(--secondary-color);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Use :where() on the ancestor chains so all level rules share (0, 0, 1)
+   specificity and :hover / :focus-visible always win without !important. */
+:where(.toc #TableOfContents > ul > li) > a,
+:where(.toc #TableOfContents > ul > li > ul:first-child > li) > a {
+  counter-increment: toc-l1;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--default-text-color);
+}
+
+:where(.toc #TableOfContents > ul > li) > a::before,
+:where(.toc #TableOfContents > ul > li > ul:first-child > li) > a::before {
+  content: counter(toc-l1, decimal-leading-zero);
+  flex-shrink: 0;
+  margin-right: 1.2ch;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+:where(.toc #TableOfContents a + ul > li) > a {
+  counter-increment: toc-l2;
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--socials-color);
+}
+
+:where(.toc #TableOfContents a + ul > li) > a::before {
+  content: counter(toc-l1, decimal-leading-zero) "." counter(toc-l2);
+  flex-shrink: 0;
+  margin-right: 1.2ch;
+  font-size: 0.75rem;
+  color: var(--tertiary-color);
+}
+
+:where(.toc #TableOfContents a + ul a + ul > li) > a {
+  counter-increment: none;
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: var(--tertiary-color);
+}
+
+:where(.toc #TableOfContents a + ul a + ul > li) > a::before {
+  content: '─';
+  flex-shrink: 0;
+  margin-right: 1ch;
+  font-size: 0.75rem;
+  color: var(--tertiary-color);
+}
+
+.toc #TableOfContents a:hover,
+.toc #TableOfContents a:focus-visible {
+  color: var(--secondary-color);
+  background-color: var(--table-row-hover);
+}
+
+.toc #TableOfContents a:hover::before,
+.toc #TableOfContents a:focus-visible::before {
+  color: var(--secondary-color);
+}
+
+.toc #TableOfContents a:hover::after,
+.toc #TableOfContents a:focus-visible::after {
+  opacity: 1;
+}
+
+.toc #TableOfContents a:focus-visible {
+  outline: 1px solid var(--link-color);
+  outline-offset: -1px;
+}
+
+/* Offset anchor scroll targets below the fixed navbar */
+.content h1,
+.content h2,
+.content h3,
+.content h4 {
+  scroll-margin-top: 150px;
+}
+
+@media (max-width: 1120px) {
+  .content h1,
+  .content h2,
+  .content h3,
+  .content h4 {
+    scroll-margin-top: 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  details.toc {
+    margin: 18px 0 24px;
+  }
+
+  .toc-title {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .toc #TableOfContents {
+    padding: 10px 10px 12px;
+  }
+
+  .toc #TableOfContents a + ul {
+    margin-left: 8px;
+    padding-left: 10px;
+  }
+
+  .toc #TableOfContents a {
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 8px 8px 18px;
+    box-sizing: border-box;
+  }
+}

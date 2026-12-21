@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="content">
   <div><h3>{{ .Title }}</h3></div>
+  {{ partial "toc.html" . }}
   <div>{{ .Content }}</div>
 </div>
 {{ end }}

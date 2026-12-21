@@ -11,6 +11,11 @@ description = "Research engineer interested in creative AI applications. Persona
 [markup.highlight]
     noClasses = false
 
+[markup.tableOfContents]
+    startLevel = 1
+    endLevel = 4
+    ordered = false
+
 [markup.goldmark.renderer]
     unsafe = true
 
