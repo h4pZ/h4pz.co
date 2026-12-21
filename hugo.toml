@@ -1,11 +1,18 @@
 baseURL = 'https://h4pz.co/'
 relativeURLs = true
-languageCode = 'en-us'
+locale = 'en-us'
 title = "h4pZ"
 image = "https://avatars.githubusercontent.com/u/13786968"
+disableKinds = ["taxonomy", "term"]
 
 [params]
 description = "Research engineer interested in creative AI applications. Personal site for technical blog posts and AI project showcases. ai, the wired and shell ghosts."
 
 [markup.goldmark.renderer]
     unsafe = true
+
+[markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)']]
