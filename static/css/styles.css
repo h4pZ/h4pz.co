@@ -604,6 +604,9 @@ MEDIA QUERY: FOR THE TABLET
 @media screen and (max-width: 1120px) {
   .row {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .column {
@@ -619,8 +622,11 @@ MEDIA QUERY: FOR THE TABLET
   }
 
   .column-dots {
-    min-height: 50vh;
+    min-height: 55vh;
+    min-height: 55dvh;
     flex: 1 0 auto;
+    padding: 24px 0;
+    box-sizing: border-box;
   }
 
   .column img.full {

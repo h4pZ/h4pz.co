@@ -15,11 +15,25 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
-    const CELL_SIZE = 13;
-    const MIN_RADIUS = CELL_SIZE * 0.13;
-    const MAX_RADIUS = CELL_SIZE * 0.44;
+    // Defensive layout guards so the canvas stays pinned behind #rightinfo
+    // even if an older/cached stylesheet without .dots-canvas is loaded
+    canvas.style.position = 'absolute';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.zIndex = '1';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.display = 'block';
+
+    if (rightInfo) {
+        rightInfo.style.position = 'relative';
+        rightInfo.style.zIndex = '2';
+    }
+
     const NOISE_SPEED = 0.14;
     const MIN_FRAME_MS = 33;
+    const MAX_CANVAS_DIM = 4096;
 
     // 4-stop color ramps aligned with colors.css for dark and light themes
     const PALETTES = {
@@ -145,10 +159,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let width = 0;
     let height = 0;
+    let lastCanvasWidth = 0;
+    let lastCanvasHeight = 0;
     let maskCenterX = 0;
     let maskCenterY = 0;
     let maskRx = 1;
     let maskRy = 1;
+    let maskEdge0 = 0.55;
+    let maskEdge1 = 1.35;
     let hasMask = false;
 
     let rafId = null;
@@ -169,10 +187,20 @@ document.addEventListener('DOMContentLoaded', function() {
         width = Math.max(1, rect.width);
         height = Math.max(1, rect.height);
 
+        const isCompact = width <= 600;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const bufW = Math.min(MAX_CANVAS_DIM, Math.round(width * dpr));
+        const bufH = Math.min(MAX_CANVAS_DIM, Math.round(height * dpr));
+
+        // Skip tiny reallocations (e.g. mobile address-bar jitter) to avoid flickers
+        if (Math.abs(bufW - lastCanvasWidth) > 2 || Math.abs(bufH - lastCanvasHeight) > 2) {
+            lastCanvasWidth = bufW;
+            lastCanvasHeight = bufH;
+            canvas.width = bufW;
+            canvas.height = bufH;
+        }
+
+        ctx.setTransform(bufW / width, 0, 0, bufH / height, 0, 0);
 
         // Compute elliptical mask over #rightinfo so text and icons stay crisp
         if (rightInfo) {
@@ -183,8 +211,10 @@ document.addEventListener('DOMContentLoaded', function() {
             if (halfW > 0 && halfH > 0) {
                 maskCenterX = infoRect.left - rect.left + halfW;
                 maskCenterY = infoRect.top - rect.top + halfH;
-                maskRx = halfW * 1.35;
-                maskRy = halfH * 1.35;
+                maskRx = halfW * (isCompact ? 1.08 : 1.35);
+                maskRy = halfH * (isCompact ? 1.10 : 1.35);
+                maskEdge0 = isCompact ? 0.45 : 0.55;
+                maskEdge1 = isCompact ? 1.05 : 1.35;
                 hasMask = true;
             } else {
                 hasMask = false;
@@ -194,23 +224,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function drawFrame(elapsedSeconds) {
         const palette = getActivePalette();
-        const scale = Math.max(220, Math.min(width, height) * 0.42);
+        const isCompact = width <= 600;
+        const cellSize = isCompact ? 9 : 13;
+        const minRadius = cellSize * (isCompact ? 0.14 : 0.13);
+        const maxRadius = cellSize * 0.44;
+        const scale = isCompact
+            ? Math.max(135, Math.min(width, height) * 0.38)
+            : Math.max(220, Math.min(width, height) * 0.42);
         const t = elapsedSeconds * NOISE_SPEED;
 
         ctx.clearRect(0, 0, width, height);
 
-        const cols = Math.ceil(width / CELL_SIZE);
-        const rows = Math.ceil(height / CELL_SIZE);
-        const offsetX = (width - (cols - 1) * CELL_SIZE) * 0.5;
-        const offsetY = (height - (rows - 1) * CELL_SIZE) * 0.5;
+        const cols = Math.ceil(width / cellSize);
+        const rows = Math.ceil(height / cellSize);
+        const offsetX = (width - (cols - 1) * cellSize) * 0.5;
+        const offsetY = (height - (rows - 1) * cellSize) * 0.5;
         const twoPi = Math.PI * 2;
 
         for (let row = 0; row < rows; row++) {
-            const y = offsetY + row * CELL_SIZE;
+            const y = offsetY + row * cellSize;
             const ny = y / scale;
 
             for (let col = 0; col < cols; col++) {
-                const x = offsetX + col * CELL_SIZE;
+                const x = offsetX + col * cellSize;
                 const nx = x / scale;
 
                 // Domain-warped FBM produces organic fluid clusters
@@ -219,14 +255,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 const v = fbm(nx + wx * 1.8 + t * 0.35, ny + wy * 1.8 - t * 0.25, 3);
 
                 const intensity = smoothstep(0.42, 0.74, v);
-                const radius = lerp(MIN_RADIUS, MAX_RADIUS, intensity);
+                const radius = lerp(minRadius, maxRadius, intensity);
                 let alpha = lerp(palette.alphaMin, palette.alphaMax, intensity);
 
                 if (hasMask) {
                     const dx = (x - maskCenterX) / maskRx;
                     const dy = (y - maskCenterY) / maskRy;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-                    const maskFactor = lerp(palette.maskFloor, 1.0, smoothstep(0.55, 1.35, dist));
+                    const maskFactor = lerp(palette.maskFloor, 1.0, smoothstep(maskEdge0, maskEdge1, dist));
                     alpha *= maskFactor;
                 }
 
