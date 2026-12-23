@@ -1,0 +1,37 @@
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table
+      {{- range $k, $v := .Attributes }}
+        {{- if $v }}
+          {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+        {{- end }}
+      {{- end }}>
+      {{- with .THead }}
+      <thead>
+        {{- range . }}
+          <tr>
+            {{- range . }}
+              <th{{- with .Alignment }} data-align="{{ . }}"{{- end }}>
+                {{- .Text -}}
+              </th>
+            {{- end }}
+          </tr>
+        {{- end }}
+      </thead>
+      {{- end }}
+      {{- with .TBody }}
+      <tbody>
+        {{- range . }}
+          <tr>
+            {{- range . }}
+              <td{{- with .Alignment }} data-align="{{ . }}"{{- end }}>
+                {{- .Text -}}
+              </td>
+            {{- end }}
+          </tr>
+        {{- end }}
+      </tbody>
+      {{- end }}
+    </table>
+  </div>
+</div>

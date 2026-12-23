@@ -38,16 +38,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Theme toggle click handler
-    // Wrap tables in a scroll container so the table itself stays overflow:visible
-    // (needed for the > row cursor to appear outside the table bounds)
-    document.querySelectorAll('table').forEach(function(table) {
-        const wrapper = document.createElement('div');
-        wrapper.style.overflowX = 'auto';
-        wrapper.style.webkitOverflowScrolling = 'touch';
-        table.parentNode.insertBefore(wrapper, table);
-        wrapper.appendChild(table);
-    });
-
     themeToggle.addEventListener('click', function() {
         const currentTheme = body.getAttribute('data-theme');
         
